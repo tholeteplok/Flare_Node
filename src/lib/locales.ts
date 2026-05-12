@@ -4,7 +4,8 @@
 export const LOCALES = {
   en: {
     welcome: 'Welcome to FLARE Node',
-    tagline: 'Turn your study sessions into epic adventures. Level up your knowledge, evolve your mascot, and conquer every quest.',
+    tagline:
+      'Turn your study sessions into epic adventures. Level up your knowledge, evolve your mascot, and conquer every quest.',
     start: 'Start Your Journey',
     loading: 'Loading Quest Data...',
     exit: 'Exit Journey',
@@ -24,7 +25,8 @@ export const LOCALES = {
     placeholderChat: 'Share knowledge with your squad...',
     questMap: 'Quest Map',
     questSub: 'Pick your topic and start the adventure.',
-    vaultLocked: 'The vault door is currently locked by the Guardian. Spend your Gold Coins on exclusive items soon!',
+    vaultLocked:
+      'The vault door is currently locked by the Guardian. Spend your Gold Coins on exclusive items soon!',
     vaultSub: 'Spend your Gold Coins on exclusive items.',
     buy: 'Purchase',
     equip: 'Equip',
@@ -67,7 +69,7 @@ export const LOCALES = {
       copied: 'Copied!',
       cancel: 'Cancel',
       submitGrade: 'Submit Grade',
-      noContent: 'No content provided'
+      noContent: 'No content provided',
     },
     questDetails: {
       rewards: 'Rewards',
@@ -77,7 +79,7 @@ export const LOCALES = {
       prerequisites: 'Prerequisites',
       objectives: 'Quest Objectives',
       enterQuest: 'Enter Quest',
-      backup: 'Backup'
+      backup: 'Backup',
     },
     workspace: {
       activeQuest: 'Active Quest',
@@ -90,17 +92,19 @@ export const LOCALES = {
       backToHub: 'Back to Hub',
       submitting: 'Submitting...',
       saveDraft: 'Save Draft',
-      saved: 'Progress Saved!'
+      saved: 'Progress Saved!',
     },
     onboarding: {
       title: 'Welcome to FLARE Node',
       welcome: 'Welcome to the future of learning, Hero.',
       mechanics: 'Points & Evolution',
-      mechanicsSub: 'Earn Points to evolve your mascot and unlock new abilities. Collect Gold Coins to spend in the Vault.',
+      mechanicsSub:
+        'Earn Points to evolve your mascot and unlock new abilities. Collect Gold Coins to spend in the Vault.',
       character: 'Your Hero Mascot',
       characterSub: 'Customize your mascot to match your style. Evolution happens as you grow.',
       quests: 'The Quest System',
-      questsSub: 'Complete daily quests and raids to earn high scores. Guides will evaluate your mastery.',
+      questsSub:
+        'Complete daily quests and raids to earn high scores. Guides will evaluate your mastery.',
       getStarted: 'Begin Adventure',
     },
     dashboard: {
@@ -122,11 +126,12 @@ export const LOCALES = {
       success: 'Quest Published!',
       draftSuccess: 'Quest saved as draft!',
       language: 'Quest Language',
-    }
+    },
   },
   id: {
     welcome: 'Selamat Datang di FLARE Node',
-    tagline: 'Ubah sesi belajarmu menjadi petualangan epik. Tingkatkan pengetahuan, evolusi maskotmu, dan taklukkan setiap tantangan.',
+    tagline:
+      'Ubah sesi belajarmu menjadi petualangan epik. Tingkatkan pengetahuan, evolusi maskotmu, dan taklukkan setiap tantangan.',
     start: 'Mulai Petualangan',
     loading: 'Memuat Data Quest...',
     exit: 'Keluar Petualangan',
@@ -146,7 +151,8 @@ export const LOCALES = {
     placeholderChat: 'Bagikan pengetahuan dengan squad-mu...',
     questMap: 'Peta Quest',
     questSub: 'Pilih topikmu dan mulailah petualangan.',
-    vaultLocked: 'Pintu vault saat ini dikunci oleh Guardian. Gunakan Koin Emasmu untuk item eksklusif segera!',
+    vaultLocked:
+      'Pintu vault saat ini dikunci oleh Guardian. Gunakan Koin Emasmu untuk item eksklusif segera!',
     vaultSub: 'Gunakan Koin Emasmu untuk item eksklusif.',
     buy: 'Beli',
     equip: 'Pasang',
@@ -189,7 +195,7 @@ export const LOCALES = {
       copied: 'Disalin!',
       cancel: 'Batal',
       submitGrade: 'Kirim Nilai',
-      noContent: 'Tidak ada konten yang diberikan'
+      noContent: 'Tidak ada konten yang diberikan',
     },
     questDetails: {
       rewards: 'Hadiah',
@@ -199,7 +205,7 @@ export const LOCALES = {
       prerequisites: 'Prasyarat',
       objectives: 'Tujuan Petualangan',
       enterQuest: 'Mulai Petualangan',
-      backup: 'Bantuan'
+      backup: 'Bantuan',
     },
     workspace: {
       activeQuest: 'Petualangan Aktif',
@@ -212,17 +218,20 @@ export const LOCALES = {
       backToHub: 'Kembali ke Hub',
       submitting: 'Mengirim...',
       saveDraft: 'Simpan Draft',
-      saved: 'Progress Disimpan!'
+      saved: 'Progress Disimpan!',
     },
     onboarding: {
       title: 'Selamat Datang di FLARE Node',
       welcome: 'Selamat datang di masa depan pembelajaran, Pahlawan.',
       mechanics: 'Poin & Evolusi',
-      mechanicsSub: 'Dapatkan Poin untuk mengembangkan maskotmu dan membuka kemampuan baru. Kumpulkan Koin Emas untuk dihabiskan di Vault.',
+      mechanicsSub:
+        'Dapatkan Poin untuk mengembangkan maskotmu dan membuka kemampuan baru. Kumpulkan Koin Emas untuk dihabiskan di Vault.',
       character: 'Maskot Pahlawanmu',
-      characterSub: 'Kustomisasi maskotmu agar sesuai dengan gayamu. Evolusi terjadi seiring pertumbuhanmu.',
+      characterSub:
+        'Kustomisasi maskotmu agar sesuai dengan gayamu. Evolusi terjadi seiring pertumbuhanmu.',
       quests: 'Sistem Quest',
-      questsSub: 'Selesaikan quest harian dan raid untuk mendapatkan skor tinggi. Guide akan mengevaluasi penguasaanmu.',
+      questsSub:
+        'Selesaikan quest harian dan raid untuk mendapatkan skor tinggi. Guide akan mengevaluasi penguasaanmu.',
       getStarted: 'Mulai Petualangan',
     },
     dashboard: {
@@ -244,9 +253,9 @@ export const LOCALES = {
       success: 'Quest Dipublikasikan!',
       draftSuccess: 'Quest disimpan sebagai draft!',
       language: 'Bahasa Quest',
-    }
-  }
+    },
+  },
 } as const;
 
 export type LocaleCode = keyof typeof LOCALES;
-export type LocaleStrings = typeof LOCALES[LocaleCode];
+export type LocaleStrings = (typeof LOCALES)[LocaleCode];

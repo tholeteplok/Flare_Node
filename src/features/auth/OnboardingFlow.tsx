@@ -25,12 +25,16 @@ export function OnboardingFlow({ user, lang, onComplete }: OnboardingFlowProps) 
     if (!user) return;
     setSaving(true);
     try {
-      await setDoc(doc(db, 'users', user.uid), {
-        mascotType: selectedMascot,
-        mascotColor: selectedColor,
-        hasCompletedOnboarding: true,
-        role: 'student',
-      }, { merge: true });
+      await setDoc(
+        doc(db, 'users', user.uid),
+        {
+          mascotType: selectedMascot,
+          mascotColor: selectedColor,
+          hasCompletedOnboarding: true,
+          role: 'student',
+        },
+        { merge: true }
+      );
       onComplete();
     } catch (err) {
       console.error('Onboarding save failed:', err);
@@ -57,8 +61,8 @@ export function OnboardingFlow({ user, lang, onComplete }: OnboardingFlowProps) 
             <div
               key={i}
               className={cn(
-                "h-1.5 rounded-full transition-all duration-500",
-                i === step ? "w-8 bg-violet-600" : "w-1.5 bg-slate-200"
+                'h-1.5 rounded-full transition-all duration-500',
+                i === step ? 'w-8 bg-violet-600' : 'w-1.5 bg-slate-200'
               )}
             />
           ))}
@@ -95,10 +99,10 @@ export function OnboardingFlow({ user, lang, onComplete }: OnboardingFlowProps) 
                     key={char.id}
                     onClick={() => setSelectedMascot(char.id)}
                     className={cn(
-                      "p-6 rounded-3xl border-2 transition-all text-center space-y-2",
+                      'p-6 rounded-3xl border-2 transition-all text-center space-y-2',
                       selectedMascot === char.id
-                        ? "border-violet-600 bg-violet-50 shadow-lg"
-                        : "border-slate-100 hover:border-slate-300"
+                        ? 'border-violet-600 bg-violet-50 shadow-lg'
+                        : 'border-slate-100 hover:border-slate-300'
                     )}
                   >
                     <div className="text-4xl">{char.emoji}</div>
@@ -126,22 +130,28 @@ export function OnboardingFlow({ user, lang, onComplete }: OnboardingFlowProps) 
                     key={color.value}
                     onClick={() => setSelectedColor(color.value)}
                     className={cn(
-                      "w-14 h-14 rounded-full bg-gradient-to-br transition-all",
+                      'w-14 h-14 rounded-full bg-gradient-to-br transition-all',
                       color.value,
                       selectedColor === color.value
-                        ? "ring-4 ring-violet-600 ring-offset-4 scale-110"
-                        : "hover:scale-105"
+                        ? 'ring-4 ring-violet-600 ring-offset-4 scale-110'
+                        : 'hover:scale-105'
                     )}
                     title={color.name}
                   />
                 ))}
               </div>
               <div className="p-4 bg-slate-50 rounded-2xl inline-block">
-                <div className={cn("w-20 h-20 mx-auto rounded-full bg-gradient-to-br flex items-center justify-center text-3xl text-white shadow-lg", selectedColor)}>
-                  {CHARACTERS.find(c => c.id === selectedMascot)?.emoji}
+                <div
+                  className={cn(
+                    'w-20 h-20 mx-auto rounded-full bg-gradient-to-br flex items-center justify-center text-3xl text-white shadow-lg',
+                    selectedColor
+                  )}
+                >
+                  {CHARACTERS.find((c) => c.id === selectedMascot)?.emoji}
                 </div>
                 <p className="mt-2 text-xs font-bold text-slate-400 uppercase tracking-widest">
-                  {MASCOT_COLORS.find(c => c.value === selectedColor)?.name} {CHARACTERS.find(c => c.id === selectedMascot)?.name}
+                  {MASCOT_COLORS.find((c) => c.value === selectedColor)?.name}{' '}
+                  {CHARACTERS.find((c) => c.id === selectedMascot)?.name}
                 </p>
               </div>
             </motion.div>
@@ -163,8 +173,8 @@ export function OnboardingFlow({ user, lang, onComplete }: OnboardingFlowProps) 
               </h2>
               <p className="text-slate-500">
                 {lang === 'en'
-                  ? `You've chosen ${CHARACTERS.find(c => c.id === selectedMascot)?.name} with a ${MASCOT_COLORS.find(c => c.value === selectedColor)?.name} aura. Your adventure awaits!`
-                  : `Kamu memilih ${CHARACTERS.find(c => c.id === selectedMascot)?.name} dengan aura ${MASCOT_COLORS.find(c => c.value === selectedColor)?.name}. Petualanganmu menunggu!`}
+                  ? `You've chosen ${CHARACTERS.find((c) => c.id === selectedMascot)?.name} with a ${MASCOT_COLORS.find((c) => c.value === selectedColor)?.name} aura. Your adventure awaits!`
+                  : `Kamu memilih ${CHARACTERS.find((c) => c.id === selectedMascot)?.name} dengan aura ${MASCOT_COLORS.find((c) => c.value === selectedColor)?.name}. Petualanganmu menunggu!`}
               </p>
             </motion.div>
           )}

@@ -2,12 +2,12 @@
 // Sprint 1: Auth, Onboarding & Guild System
 
 import { useState, useEffect } from 'react';
-import { 
-  signInWithPopup, 
-  GoogleAuthProvider, 
-  onAuthStateChanged, 
+import {
+  signInWithPopup,
+  GoogleAuthProvider,
+  onAuthStateChanged,
   signOut,
-  User as FirebaseUser 
+  User as FirebaseUser,
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { auth } from '@/lib/firebase';
@@ -30,7 +30,7 @@ export function useAuth() {
             setUserData(userSnap.data());
           }
         } catch (err) {
-          console.error("Error fetching user data:", err);
+          console.error('Error fetching user data:', err);
         }
       } else {
         setUserData(null);
@@ -46,7 +46,7 @@ export function useAuth() {
     try {
       await signInWithPopup(auth, provider);
     } catch (error) {
-      console.error("Login failed", error);
+      console.error('Login failed', error);
     }
   };
 
@@ -54,7 +54,7 @@ export function useAuth() {
     try {
       await signOut(auth);
     } catch (error) {
-      console.error("Logout failed", error);
+      console.error('Logout failed', error);
     }
   };
 
@@ -63,7 +63,7 @@ export function useAuth() {
     try {
       await updateDoc(doc(db, 'users', user.uid), { language: lang });
     } catch (err) {
-      console.error("Failed to persist language preference:", err);
+      console.error('Failed to persist language preference:', err);
     }
   };
 

@@ -1,39 +1,46 @@
-import { RANKS_V3 } from '@/features/gamification/constants/ranks'
-import { cn } from '@/lib/utils'
-import { Sparkles } from 'lucide-react'
+import { RANKS_V3 } from '@/features/gamification/constants/ranks';
+import { cn } from '@/lib/utils';
+import { Sparkles } from 'lucide-react';
 
 interface DualXPDisplayProps {
-  guildXP: number
-  explorationXP: number
-  lang: 'en' | 'id'
+  guildXP: number;
+  explorationXP: number;
+  lang: 'en' | 'id';
 }
 
 function getRankInfo(xp: number) {
-  const rank = RANKS_V3.slice().reverse().find((r) => xp >= r.minXP)
-  const current = rank || RANKS_V3[0]
-  const currentIndex = RANKS_V3.findIndex((r) => r.id === current.id)
-  const next = currentIndex < RANKS_V3.length - 1 ? RANKS_V3[currentIndex + 1] : null
-  return { current, next }
+  const rank = RANKS_V3.slice()
+    .reverse()
+    .find((r) => xp >= r.minXP);
+  const current = rank || RANKS_V3[0];
+  const currentIndex = RANKS_V3.findIndex((r) => r.id === current.id);
+  const next = currentIndex < RANKS_V3.length - 1 ? RANKS_V3[currentIndex + 1] : null;
+  return { current, next };
 }
 
-function getProgress(xp: number, currentRank: typeof RANKS_V3[number], nextRank: typeof RANKS_V3[number] | null) {
-  if (!nextRank) return 100
-  const prevThreshold = currentRank.minXP
-  const nextThreshold = nextRank.minXP
-  const range = nextThreshold - prevThreshold
-  const progress = Math.min(100, Math.max(0, ((xp - prevThreshold) / range) * 100))
-  return Math.round(progress)
+function getProgress(
+  xp: number,
+  currentRank: (typeof RANKS_V3)[number],
+  nextRank: (typeof RANKS_V3)[number] | null
+) {
+  if (!nextRank) return 100;
+  const prevThreshold = currentRank.minXP;
+  const nextThreshold = nextRank.minXP;
+  const range = nextThreshold - prevThreshold;
+  const progress = Math.min(100, Math.max(0, ((xp - prevThreshold) / range) * 100));
+  return Math.round(progress);
 }
 
 export function DualXPDisplay({ guildXP, explorationXP, lang }: DualXPDisplayProps) {
-  const { current: guildRank, next: guildNext } = getRankInfo(guildXP)
-  const { current: explorationRank, next: explorationNext } = getRankInfo(explorationXP)
+  const { current: guildRank, next: guildNext } = getRankInfo(guildXP);
+  const { current: explorationRank, next: explorationNext } = getRankInfo(explorationXP);
 
-  const currentPoints = Math.max(guildXP, explorationXP)
-  const { current: overallRank, next: overallNext } = getRankInfo(currentPoints)
-  const progressToNext = getProgress(currentPoints, overallRank, overallNext)
+  const currentPoints = Math.max(guildXP, explorationXP);
+  const { current: overallRank, next: overallNext } = getRankInfo(currentPoints);
+  const progressToNext = getProgress(currentPoints, overallRank, overallNext);
 
-  const formatNumber = (num: number) => new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US').format(num)
+  const formatNumber = (num: number) =>
+    new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US').format(num);
 
   return (
     <div className="space-y-4">
@@ -61,7 +68,9 @@ export function DualXPDisplay({ guildXP, explorationXP, lang }: DualXPDisplayPro
         <div className="rounded-2xl bg-slate-900/50 p-4 border border-slate-700/50">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2 text-emerald-400">
-              <span className="font-semibold">{lang === 'id' ? 'Eksplorasi XP' : 'Exploration XP'}</span>
+              <span className="font-semibold">
+                {lang === 'id' ? 'Eksplorasi XP' : 'Exploration XP'}
+              </span>
               <Sparkles size={16} className="text-emerald-300" />
             </div>
             <span className="text-sm font-medium text-slate-300">{explorationRank.label}</span>
@@ -83,7 +92,9 @@ export function DualXPDisplay({ guildXP, explorationXP, lang }: DualXPDisplayPro
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2 text-violet-300">
             <Sparkles size={18} className="text-violet-200" />
-            <span className="font-semibold">{lang === 'id' ? 'Total Saat Ini' : 'Current Total'}</span>
+            <span className="font-semibold">
+              {lang === 'id' ? 'Total Saat Ini' : 'Current Total'}
+            </span>
           </div>
           <span className="text-sm font-medium text-violet-200">{overallRank.label}</span>
         </div>
@@ -103,5 +114,5 @@ export function DualXPDisplay({ guildXP, explorationXP, lang }: DualXPDisplayPro
         </div>
       </div>
     </div>
-  )
+  );
 }

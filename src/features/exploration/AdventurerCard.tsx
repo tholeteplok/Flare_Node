@@ -1,17 +1,17 @@
-import { User } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import MascotDisplay from '@/components/ui/MascotDisplay'
-import { DualXPDisplay } from '@/features/gamification/DualXPDisplay'
-import { StreakShield } from '@/features/gamification/StreakShield'
+import { User } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import MascotDisplay from '@/components/ui/MascotDisplay';
+import { DualXPDisplay } from '@/features/gamification/DualXPDisplay';
+import { StreakShield } from '@/features/gamification/StreakShield';
 
 interface AdventurerCardProps {
-  user: any
-  guildXP: number
-  explorationXP: number
-  streakCount: number
-  totalQuests: number
-  visibility: Record<string, boolean>
-  lang: 'en' | 'id'
+  user: any;
+  guildXP: number;
+  explorationXP: number;
+  streakCount: number;
+  totalQuests: number;
+  visibility: Record<string, boolean>;
+  lang: 'en' | 'id';
 }
 
 export function AdventurerCard({
@@ -24,7 +24,7 @@ export function AdventurerCard({
   lang,
 }: AdventurerCardProps) {
   const formatNumber = (num: number) =>
-    new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US').format(num)
+    new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US').format(num);
 
   return (
     <div className="rounded-[40px] bg-white p-6 shadow-xl">
@@ -47,9 +47,7 @@ export function AdventurerCard({
               </div>
             </div>
             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-1 shadow-lg">
-              <span className="text-sm font-bold text-gray-700">
-                {user?.name || 'Unknown'}
-              </span>
+              <span className="text-sm font-bold text-gray-700">{user?.name || 'Unknown'}</span>
             </div>
           </div>
         </div>
@@ -59,11 +57,7 @@ export function AdventurerCard({
         </div>
 
         <div className="w-full">
-          <DualXPDisplay
-            guildXP={guildXP}
-            explorationXP={explorationXP}
-            lang={lang}
-          />
+          <DualXPDisplay guildXP={guildXP} explorationXP={explorationXP} lang={lang} />
         </div>
 
         <div className="grid w-full grid-cols-2 gap-4">
@@ -88,11 +82,7 @@ export function AdventurerCard({
         <div className="flex w-full flex-col items-center gap-4">
           <div className="flex items-center gap-6">
             <div className="flex flex-col items-center gap-2">
-              <StreakShield
-                streakCount={streakCount}
-                streakShields={0}
-                lang={lang}
-              />
+              <StreakShield streakCount={streakCount} streakShields={0} lang={lang} />
               <div className="text-xs font-medium text-slate-500">
                 {lang === 'id' ? 'Hari Berturut-turut' : 'Day Streak'}
               </div>
@@ -114,9 +104,7 @@ export function AdventurerCard({
             <span className="text-sm font-medium text-slate-700">
               {lang === 'id' ? 'Pengaturan Visibility' : 'Visibility Settings'}
             </span>
-            <span className="text-xs text-slate-500">
-              {lang === 'id' ? 'Aktif' : 'Active'}
-            </span>
+            <span className="text-xs text-slate-500">{lang === 'id' ? 'Aktif' : 'Active'}</span>
           </div>
           <div className="space-y-2">
             {Object.entries(visibility).map(([key, value]) => (
@@ -139,5 +127,5 @@ export function AdventurerCard({
         </div>
       </div>
     </div>
-  )
+  );
 }

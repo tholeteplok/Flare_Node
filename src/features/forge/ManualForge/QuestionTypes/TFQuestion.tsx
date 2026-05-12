@@ -1,13 +1,13 @@
-import { Check } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Check } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface TFQuestionProps {
-  question: string
-  correctAnswer: boolean
-  userAnswer?: boolean
-  isCompleted: boolean
-  onAnswer: (answer: boolean) => void
-  lang: 'en' | 'id'
+  question: string;
+  correctAnswer: boolean;
+  userAnswer?: boolean;
+  isCompleted: boolean;
+  onAnswer: (answer: boolean) => void;
+  lang: 'en' | 'id';
 }
 
 export function TFQuestion({
@@ -18,9 +18,9 @@ export function TFQuestion({
   onAnswer,
   lang,
 }: TFQuestionProps) {
-  const trueSelected = userAnswer === true
-  const falseSelected = userAnswer === false
-  const isCorrect = isCompleted && userAnswer === correctAnswer
+  const trueSelected = userAnswer === true;
+  const falseSelected = userAnswer === false;
+  const isCorrect = isCompleted && userAnswer === correctAnswer;
 
   return (
     <div
@@ -79,5 +79,5 @@ export function TFQuestion({
         </div>
       )}
     </div>
-  )
+  );
 }

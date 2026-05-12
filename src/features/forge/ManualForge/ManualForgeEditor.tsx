@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Plus, Trash, Save, X, Edit, Check } from 'lucide-react';
 import { LOCALES } from '@/lib/locales';
-import { DIFFICULTY_XP_TABLE, type DifficultyLevel } from '@/features/gamification/constants/xpFormula';
+import {
+  DIFFICULTY_XP_TABLE,
+  type DifficultyLevel,
+} from '@/features/gamification/constants/xpFormula';
 import type { MCQuestion, TFQuestion, SAQuestion, EssayQuestion, Question } from './QuestionTypes';
 
 type Props = {
@@ -88,9 +91,7 @@ const ManualForgeEditor: React.FC<Props> = ({ quest, setQuest, lang, t, onSave, 
   const updateQuestion = (id: string, updates: Partial<Question>) => {
     setQuest({
       ...quest,
-      questions: quest.questions.map((q: Question) =>
-        q.id === id ? { ...q, ...updates } : q
-      ),
+      questions: quest.questions.map((q: Question) => (q.id === id ? { ...q, ...updates } : q)),
     });
   };
 
@@ -175,9 +176,12 @@ const ManualForgeEditor: React.FC<Props> = ({ quest, setQuest, lang, t, onSave, 
           value={question.question}
           onChange={(e) => {
             if (question.type === 'mc') updateMCQuestion(question.id, 'question', e.target.value);
-            else if (question.type === 'tf') updateTFQuestion(question.id, 'question', e.target.value);
-            else if (question.type === 'sa') updateSAQuestion(question.id, 'question', e.target.value);
-            else if (question.type === 'essay') updateEssayQuestion(question.id, 'question', e.target.value);
+            else if (question.type === 'tf')
+              updateTFQuestion(question.id, 'question', e.target.value);
+            else if (question.type === 'sa')
+              updateSAQuestion(question.id, 'question', e.target.value);
+            else if (question.type === 'essay')
+              updateEssayQuestion(question.id, 'question', e.target.value);
           }}
           placeholder={currentLocale.questDetails.objectives}
           className="w-full p-2 rounded-lg border border-gray-300 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -214,13 +218,13 @@ const ManualForgeEditor: React.FC<Props> = ({ quest, setQuest, lang, t, onSave, 
           <div className="flex gap-4">
             <button
               onClick={() => updateTFQuestion(question.id, 'correctAnswer', true)}
-              className={`px-4 py-2 rounded-lg ${((question as TFQuestion).correctAnswer === true) ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
+              className={`px-4 py-2 rounded-lg ${(question as TFQuestion).correctAnswer === true ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
             >
               True
             </button>
             <button
               onClick={() => updateTFQuestion(question.id, 'correctAnswer', false)}
-              className={`px-4 py-2 rounded-lg ${((question as TFQuestion).correctAnswer === false) ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
+              className={`px-4 py-2 rounded-lg ${(question as TFQuestion).correctAnswer === false ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
             >
               False
             </button>
@@ -304,7 +308,8 @@ const ManualForgeEditor: React.FC<Props> = ({ quest, setQuest, lang, t, onSave, 
           ))}
         </div>
         <div className="mt-2 text-sm text-gray-600">
-          XP: {quest.xp || DIFFICULTY_XP_TABLE.C.xp} | Coins: {quest.coins || DIFFICULTY_XP_TABLE.C.coins}
+          XP: {quest.xp || DIFFICULTY_XP_TABLE.C.xp} | Coins:{' '}
+          {quest.coins || DIFFICULTY_XP_TABLE.C.coins}
         </div>
       </div>
 

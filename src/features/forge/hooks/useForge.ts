@@ -28,13 +28,16 @@ ${image ? 'Reference image provided' : ''}
 
 Return JSON with: title, description, subject, difficulty (E/D/C/B/A/S), xp, coins, objectives array.`;
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }]
-        })
-      });
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+          }),
+        }
+      );
 
       const data = await response.json();
       const questText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -55,13 +58,13 @@ Return JSON with: title, description, subject, difficulty (E/D/C/B/A/S), xp, coi
           estimatedTime: '30 mins',
           skills: [],
           prerequisites: [],
-          objectives: []
+          objectives: [],
         };
       }
 
       setForgedQuest({
         ...questData,
-        isAI: true
+        isAI: true,
       });
     } catch (error) {
       console.error('AI generation failed:', error);
@@ -137,6 +140,6 @@ Return JSON with: title, description, subject, difficulty (E/D/C/B/A/S), xp, coi
     publishForgedQuest,
     saveDraftQuest,
     handleManualForge,
-    handleEditQuest
+    handleEditQuest,
   };
 }

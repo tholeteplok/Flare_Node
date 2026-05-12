@@ -8,8 +8,8 @@ export const EVOLUTION_STAGES = [
   { id: 'legendary', label: 'Flare Sovereign', emoji: '✨', minXP: 5000 },
 ] as const;
 
-export type EvolutionStageId = typeof EVOLUTION_STAGES[number]['id'];
+export type EvolutionStageId = (typeof EVOLUTION_STAGES)[number]['id'];
 
 export function getEvolutionStageByXP(xp: number) {
-  return [...EVOLUTION_STAGES].reverse().find(s => xp >= s.minXP) || EVOLUTION_STAGES[0];
+  return [...EVOLUTION_STAGES].reverse().find((s) => xp >= s.minXP) || EVOLUTION_STAGES[0];
 }

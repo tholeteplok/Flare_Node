@@ -20,10 +20,10 @@ export function getRewardsByDifficulty(difficulty: DifficultyLevel) {
 export function calculateQuestXP(baseScore: number): { xpEarned: number; coinsEarned: number } {
   let xpEarned = baseScore;
   let coinsEarned = Math.floor(baseScore / 2); // 0-50 based on 0-100 score
-  
+
   // On-Time Bonus (assuming all are on time for demo)
   if (baseScore >= 40) xpEarned += 150;
-  
+
   // Perfect Score Bonus
   if (baseScore === 100) {
     xpEarned += 25;
@@ -32,6 +32,6 @@ export function calculateQuestXP(baseScore: number): { xpEarned: number; coinsEa
 
   // Cap XP at 285 per quest as per the rules
   xpEarned = Math.min(xpEarned, 285);
-  
+
   return { xpEarned, coinsEarned };
 }

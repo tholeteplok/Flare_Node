@@ -2,13 +2,7 @@
 // Sprint 1: Auth, Onboarding & Guild System
 
 import { useState, useEffect } from 'react';
-import { 
-  collection, 
-  query, 
-  where, 
-  orderBy, 
-  onSnapshot 
-} from 'firebase/firestore';
+import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { handleFirestoreError, OperationType } from '@/lib/errors';
 
@@ -30,12 +24,16 @@ export function useGuildQuests(guildId: string | null) {
       orderBy('createdAt', 'desc')
     );
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setQuests(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-      setLoading(false);
-    }, (err) => {
-      handleFirestoreError(err, OperationType.LIST, 'quests');
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        setQuests(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+        setLoading(false);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, 'quests');
+      }
+    );
 
     return () => unsubscribe();
   }, [guildId]);

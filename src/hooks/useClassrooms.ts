@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import { 
-  collection, 
-  query, 
-  where, 
-  onSnapshot, 
-  doc, 
-  addDoc, 
+import {
+  collection,
+  query,
+  where,
+  onSnapshot,
+  doc,
+  addDoc,
   serverTimestamp,
-  deleteDoc
+  deleteDoc,
 } from 'firebase/firestore';
 import { User as FirebaseUser } from 'firebase/auth';
 import { db } from '../lib/firebase';
@@ -22,15 +22,19 @@ export function useClassrooms(user: FirebaseUser | null) {
     if (!user) return;
 
     const q = query(collection(db, 'classes'), where('teacherId', '==', user.uid));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const classList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Classroom));
-      setClasses(classList);
-      setLoading(false);
-    }, (err) => {
-      console.error("Fetch classes failed:", err);
-      handleFirestoreError(err, OperationType.LIST, 'classes');
-      setLoading(false);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const classList = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as Classroom);
+        setClasses(classList);
+        setLoading(false);
+      },
+      (err) => {
+        console.error('Fetch classes failed:', err);
+        handleFirestoreError(err, OperationType.LIST, 'classes');
+        setLoading(false);
+      }
+    );
 
     return () => unsubscribe();
   }, [user]);
@@ -54,7 +58,7 @@ export function useClassrooms(user: FirebaseUser | null) {
   const deleteClass = async (classId: string) => {
     try {
       await deleteDoc(doc(db, 'classes', classId));
-    } catch(err) {
+    } catch (err) {
       handleFirestoreError(err, OperationType.DELETE, `classes/${classId}`);
     }
   };
@@ -63,7 +67,7 @@ export function useClassrooms(user: FirebaseUser | null) {
     classes,
     loading,
     createClass,
-    deleteClass
+    deleteClass,
   };
 }
 
@@ -77,12 +81,18 @@ export function useClassMembers(classId: string | null) {
     }
 
     const q = query(collection(db, 'classes', classId, 'members'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const memberList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as ClassroomMember));
-      setMembers(memberList);
-    }, (err) => {
-      handleFirestoreError(err, OperationType.LIST, `classes/${classId}/members`);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const memberList = snapshot.docs.map(
+          (doc) => ({ id: doc.id, ...doc.data() }) as ClassroomMember
+        );
+        setMembers(memberList);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, `classes/${classId}/members`);
+      }
+    );
 
     return () => unsubscribe();
   }, [classId]);

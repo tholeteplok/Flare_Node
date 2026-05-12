@@ -1,10 +1,10 @@
-import { Shield, Flame } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Shield, Flame } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface StreakShieldProps {
-  streakCount: number
-  streakShields: number
-  lang: 'en' | 'id'
+  streakCount: number;
+  streakShields: number;
+  lang: 'en' | 'id';
 }
 
 export function StreakShield({ streakCount, streakShields, lang }: StreakShieldProps) {
@@ -23,5 +23,5 @@ export function StreakShield({ streakCount, streakShields, lang }: StreakShieldP
         </div>
       )}
     </div>
-  )
+  );
 }

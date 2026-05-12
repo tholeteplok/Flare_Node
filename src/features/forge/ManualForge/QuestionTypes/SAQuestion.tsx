@@ -1,13 +1,13 @@
-import { Check } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Check } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface SAQuestionProps {
-  question: string
-  correctAnswer: string
-  userAnswer?: string
-  isCompleted: boolean
-  onAnswer: (answer: string) => void
-  lang: 'en' | 'id'
+  question: string;
+  correctAnswer: string;
+  userAnswer?: string;
+  isCompleted: boolean;
+  onAnswer: (answer: string) => void;
+  lang: 'en' | 'id';
 }
 
 export function SAQuestion({
@@ -39,5 +39,5 @@ export function SAQuestion({
         </div>
       )}
     </div>
-  )
+  );
 }

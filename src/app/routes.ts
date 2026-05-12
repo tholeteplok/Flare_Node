@@ -1,7 +1,7 @@
 // FLARE Node - Route Definitions
 // Sprint 0: Central route configuration
 
-export type RouteId = 
+export type RouteId =
   | 'home'
   | 'quests'
   | 'hive'

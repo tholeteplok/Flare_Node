@@ -10,9 +10,21 @@ interface RegionViewProps {
 
 export function RegionView({ stream, onSelectRegion, lang }: RegionViewProps) {
   const regions = [
-    { id: 'region-1', name: lang === 'id' ? 'Region 1' : 'Region 1', description: lang === 'id' ? 'Deskripsi Region 1' : 'Region 1 Description' },
-    { id: 'region-2', name: lang === 'id' ? 'Region 2' : 'Region 2', description: lang === 'id' ? 'Deskripsi Region 2' : 'Region 2 Description' },
-    { id: 'region-3', name: lang === 'id' ? 'Region 3' : 'Region 3', description: lang === 'id' ? 'Deskripsi Region 3' : 'Region 3 Description' },
+    {
+      id: 'region-1',
+      name: lang === 'id' ? 'Region 1' : 'Region 1',
+      description: lang === 'id' ? 'Deskripsi Region 1' : 'Region 1 Description',
+    },
+    {
+      id: 'region-2',
+      name: lang === 'id' ? 'Region 2' : 'Region 2',
+      description: lang === 'id' ? 'Deskripsi Region 2' : 'Region 2 Description',
+    },
+    {
+      id: 'region-3',
+      name: lang === 'id' ? 'Region 3' : 'Region 3',
+      description: lang === 'id' ? 'Deskripsi Region 3' : 'Region 3 Description',
+    },
   ];
 
   return (
@@ -44,12 +56,8 @@ export function RegionView({ stream, onSelectRegion, lang }: RegionViewProps) {
             )}
           >
             <div>
-              <h3 className="font-semibold text-gray-900 text-lg mb-2">
-                {region.name}
-              </h3>
-              <p className="text-sm text-gray-500">
-                {region.description}
-              </p>
+              <h3 className="font-semibold text-gray-900 text-lg mb-2">{region.name}</h3>
+              <p className="text-sm text-gray-500">{region.description}</p>
             </div>
           </button>
         ))}

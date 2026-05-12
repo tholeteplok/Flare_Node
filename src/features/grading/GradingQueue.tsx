@@ -124,7 +124,10 @@ export function GradingQueue({ submissions, onGrade, lang, t }: GradingQueueProp
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[100] flex items-center justify-center p-6"
         >
-          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setSelectedSubmission(null)} />
+          <div
+            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+            onClick={() => setSelectedSubmission(null)}
+          />
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -174,10 +177,14 @@ export function GradingQueue({ submissions, onGrade, lang, t }: GradingQueueProp
                     min={0}
                     max={100}
                     value={score}
-                    onChange={(e) => setScore(Math.min(100, Math.max(0, parseInt(e.target.value) || 0)))}
+                    onChange={(e) =>
+                      setScore(Math.min(100, Math.max(0, parseInt(e.target.value) || 0)))
+                    }
                     className="w-24 px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-900 text-xl font-black focus:ring-2 focus:ring-amber-200 focus:border-amber-400 transition-all"
                   />
-                  <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">/100</span>
+                  <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                    /100
+                  </span>
                 </div>
               </div>
 

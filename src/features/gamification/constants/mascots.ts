@@ -15,13 +15,13 @@ export const MASCOT_COLORS = [
   { name: 'Cyan', value: 'from-cyan-500 to-blue-400' },
 ] as const;
 
-export type CharacterId = typeof CHARACTERS[number]['id'];
-export type MascotColorValue = typeof MASCOT_COLORS[number]['value'];
+export type CharacterId = (typeof CHARACTERS)[number]['id'];
+export type MascotColorValue = (typeof MASCOT_COLORS)[number]['value'];
 
 export function getCharacterById(id: string | undefined) {
-  return CHARACTERS.find(c => c.id === id) || CHARACTERS[0];
+  return CHARACTERS.find((c) => c.id === id) || CHARACTERS[0];
 }
 
 export function getMascotColorByValue(value: string | undefined) {
-  return MASCOT_COLORS.find(c => c.value === value) || MASCOT_COLORS[0];
+  return MASCOT_COLORS.find((c) => c.value === value) || MASCOT_COLORS[0];
 }

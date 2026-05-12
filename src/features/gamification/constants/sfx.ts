@@ -15,6 +15,6 @@ export function playSound(url: string) {
     audio.volume = 0.3;
     audio.play().catch(() => {}); // Handle browser autoplay restrictions
   } catch (e) {
-    console.warn("Audio playback failed", e);
+    console.warn('Audio playback failed', e);
   }
 }

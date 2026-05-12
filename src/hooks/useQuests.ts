@@ -2,14 +2,31 @@
 // Sprint 0: Updated imports to use new module structure
 
 import { useState, useEffect } from 'react';
-import { doc, setDoc, addDoc, serverTimestamp, collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import {
+  doc,
+  setDoc,
+  addDoc,
+  serverTimestamp,
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+} from 'firebase/firestore';
 import { User as FirebaseUser } from 'firebase/auth';
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI } from '@google/genai';
 import { db } from '@/lib/firebase';
 import { handleFirestoreError, OperationType } from '@/lib/errors';
 import type { Quest, ForgeState } from '@/app/types';
 
-export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Record<string, unknown>, playSound: (url: string) => void, SFX: Record<string, string>, setToast: (toast: { message: string; type: 'success' | 'error' | 'info' }) => void, MOCK_QUESTS: Quest[]) {
+export function useQuests(
+  user: FirebaseUser | null,
+  lang: 'en' | 'id',
+  t: Record<string, unknown>,
+  playSound: (url: string) => void,
+  SFX: Record<string, string>,
+  setToast: (toast: { message: string; type: 'success' | 'error' | 'info' }) => void,
+  MOCK_QUESTS: Quest[]
+) {
   const [allQuests, setAllQuests] = useState<Quest[]>(MOCK_QUESTS);
   const [forgedQuest, setForgedQuest] = useState<ForgeState | null>(null);
   const [editingQuestId, setEditingQuestId] = useState<string | null>(null);
@@ -19,23 +36,29 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
 
   useEffect(() => {
     if (!user) return;
-    
+
     const q = query(collection(db, 'quests'), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const firestoreQuests = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() } as Quest));
-      const combined: Quest[] = [...firestoreQuests];
-      const firestoreTitles = new Set(firestoreQuests.map(q => q.title));
-      
-      MOCK_QUESTS.forEach(mq => {
-        if (!firestoreTitles.has(mq.title)) {
-          combined.push(mq);
-        }
-      });
-      setAllQuests(combined);
-    }, (err) => {
-      console.warn("Quests fetch failed:", err);
-      handleFirestoreError(err, OperationType.LIST, 'quests');
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const firestoreQuests = snapshot.docs.map(
+          (docSnap) => ({ id: docSnap.id, ...docSnap.data() }) as Quest
+        );
+        const combined: Quest[] = [...firestoreQuests];
+        const firestoreTitles = new Set(firestoreQuests.map((q) => q.title));
+
+        MOCK_QUESTS.forEach((mq) => {
+          if (!firestoreTitles.has(mq.title)) {
+            combined.push(mq);
+          }
+        });
+        setAllQuests(combined);
+      },
+      (err) => {
+        console.warn('Quests fetch failed:', err);
+        handleFirestoreError(err, OperationType.LIST, 'quests');
+      }
+    );
     return () => unsubscribe();
   }, [user]);
 
@@ -46,13 +69,13 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
     try {
       const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
       if (!apiKey) {
-        setToast({ message: "AI API key not configured.", type: 'error' });
+        setToast({ message: 'AI API key not configured.', type: 'error' });
         setIsForging(false);
         return;
       }
 
       const ai = new GoogleGenAI({ apiKey });
-      
+
       const prompt = `
         You are a Master Quest Designer for an educational RPG app called FLARE Node.
         Task: Create a highly engaging learning quest based on the provided material.
@@ -92,48 +115,44 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
         5. Use RPG terminology.
       `;
 
-      let contents: { parts: Array<{ text?: string; inlineData?: { data: string; mimeType: string } }> };
+      let contents: {
+        parts: Array<{ text?: string; inlineData?: { data: string; mimeType: string } }>;
+      };
       if (forgeImage) {
         const base64Data = forgeImage.split(',')[1];
         contents = {
-          parts: [
-            { text: prompt },
-            { inlineData: { data: base64Data, mimeType: "image/jpeg" } }
-          ]
+          parts: [{ text: prompt }, { inlineData: { data: base64Data, mimeType: 'image/jpeg' } }],
         };
       } else {
         contents = {
-          parts: [
-            { text: prompt },
-            { text: "\nMaterial:\n" + forgeMaterial }
-          ]
+          parts: [{ text: prompt }, { text: '\nMaterial:\n' + forgeMaterial }],
         };
       }
 
       const response = await ai.models.generateContent({
-        model: "gemini-1.5-flash",
-        contents: contents
+        model: 'gemini-1.5-flash',
+        contents: contents,
       });
 
       const text = response.text || '';
       const jsonStr = text.replace(/```json|```/g, '').trim();
       const parsedQuest = JSON.parse(jsonStr) as Omit<ForgeState, 'id' | 'isAI'>;
-      
+
       if (parsedQuest.objectives) {
         parsedQuest.objectives = parsedQuest.objectives.map((obj, i) => ({
           ...obj,
-          id: obj.id || crypto.randomUUID()
+          id: obj.id || crypto.randomUUID(),
         }));
       }
-      
+
       setForgedQuest({
         ...parsedQuest,
-        isAI: true
+        isAI: true,
       });
       playSound(SFX.SUCCESS);
     } catch (err) {
-      console.error("AI Generation failed:", err);
-      setToast({ message: "AI failed to forge the quest. Please try again.", type: 'error' });
+      console.error('AI Generation failed:', err);
+      setToast({ message: 'AI failed to forge the quest. Please try again.', type: 'error' });
     } finally {
       setIsForging(false);
     }
@@ -157,9 +176,12 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
           ...questData,
           createdAt: serverTimestamp(),
         });
-        setToast({ message: (t.forge as Record<string, string>).success || "Quest published!", type: 'success' });
+        setToast({
+          message: (t.forge as Record<string, string>).success || 'Quest published!',
+          type: 'success',
+        });
       }
-      
+
       setActiveTab('quests');
       setForgedQuest(null);
       setForgeMaterial('');
@@ -167,8 +189,8 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
       setEditingQuestId(null);
       playSound(SFX.SUCCESS);
     } catch (err) {
-      console.error("Publish failed:", err);
-      setToast({ message: "Failed to publish quest.", type: 'error' });
+      console.error('Publish failed:', err);
+      setToast({ message: 'Failed to publish quest.', type: 'error' });
       handleFirestoreError(err, OperationType.WRITE, `quests/${editingQuestId || 'new'}`);
     }
   };
@@ -193,12 +215,15 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
         });
         setEditingQuestId(docRef.id);
       }
-      
-      setToast({ message: (t.forge as Record<string, string>).draftSuccess || "Draft saved!", type: 'success' });
+
+      setToast({
+        message: (t.forge as Record<string, string>).draftSuccess || 'Draft saved!',
+        type: 'success',
+      });
       playSound(SFX.SUCCESS);
     } catch (err) {
-      console.error("Draft save failed:", err);
-      setToast({ message: "Failed to save draft.", type: 'error' });
+      console.error('Draft save failed:', err);
+      setToast({ message: 'Failed to save draft.', type: 'error' });
       handleFirestoreError(err, OperationType.WRITE, `quests/${editingQuestId || 'new'}`);
     }
   };
@@ -222,8 +247,13 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
       skills: [],
       prerequisites: [],
       objectives: [
-        { id: crypto.randomUUID(), title: 'First Task', description: 'Complete the initial challenge.', type: 'checkbox' }
-      ]
+        {
+          id: crypto.randomUUID(),
+          title: 'First Task',
+          description: 'Complete the initial challenge.',
+          type: 'checkbox',
+        },
+      ],
     });
     setEditingQuestId(null);
   };
@@ -243,6 +273,6 @@ export function useQuests(user: FirebaseUser | null, lang: 'en' | 'id', t: Recor
     publishForgedQuest,
     saveDraftQuest,
     handleEditQuest,
-    handleManualForge
+    handleManualForge,
   };
 }

@@ -228,7 +228,13 @@ const WorldQuest: React.FC<WorldQuestProps> = ({
                       submitted && isCorrect ? 'cursor-default' : 'cursor-pointer'
                     } ${bgClass}`}
                   >
-                    {answer ? (lang === 'id' ? 'Benar' : 'True') : (lang === 'id' ? 'Salah' : 'False')}
+                    {answer
+                      ? lang === 'id'
+                        ? 'Benar'
+                        : 'True'
+                      : lang === 'id'
+                        ? 'Salah'
+                        : 'False'}
                   </button>
                 );
               })}
@@ -302,7 +308,9 @@ const WorldQuest: React.FC<WorldQuestProps> = ({
                 autoSaveProgress(newAnswers);
               }}
               disabled={submitted}
-              placeholder={lang === 'id' ? 'Jawab dengan esai lengkap...' : 'Answer with complete essay...'}
+              placeholder={
+                lang === 'id' ? 'Jawab dengan esai lengkap...' : 'Answer with complete essay...'
+              }
               className="w-full px-6 py-4 rounded-[20px] bg-gray-50 border-2 border-gray-200 focus:border-purple-400 focus:outline-none resize-y min-h-[150px] transition-colors duration-200"
             />
             {submitted && answers[q.id] && (
@@ -323,7 +331,8 @@ const WorldQuest: React.FC<WorldQuestProps> = ({
   const saQuestions = questions.filter((q: any) => q.type === 'sa');
   const essayQuestions = questions.filter((q: any) => q.type === 'essay');
 
-  const completedCount = mcQuestions.filter((q: any) => answers[q.id] !== undefined).length +
+  const completedCount =
+    mcQuestions.filter((q: any) => answers[q.id] !== undefined).length +
     tfQuestions.filter((q: any) => answers[q.id] !== undefined).length;
 
   return (
@@ -349,7 +358,9 @@ const WorldQuest: React.FC<WorldQuestProps> = ({
           <div className="w-full bg-gray-200 rounded-full h-4">
             <div
               className="bg-gradient-to-r from-blue-500 to-purple-600 h-4 rounded-full transition-all duration-500"
-              style={{ width: `${totalQuestions > 0 ? (completedCount / totalQuestions) * 100 : 0}%` }}
+              style={{
+                width: `${totalQuestions > 0 ? (completedCount / totalQuestions) * 100 : 0}%`,
+              }}
             />
           </div>
         </div>
@@ -368,12 +379,12 @@ const WorldQuest: React.FC<WorldQuestProps> = ({
                   ? 'Luar Biasa! 🌟'
                   : 'Outstanding! 🌟'
                 : score >= 60
-                ? lang === 'id'
-                  ? 'Bagus! 👍'
-                  : 'Good! 👍'
-                : lang === 'id'
-                ? 'Terus Belajar! 💪'
-                : 'Keep Learning! 💪'}
+                  ? lang === 'id'
+                    ? 'Bagus! 👍'
+                    : 'Good! 👍'
+                  : lang === 'id'
+                    ? 'Terus Belajar! 💪'
+                    : 'Keep Learning! 💪'}
             </div>
           </div>
         )}

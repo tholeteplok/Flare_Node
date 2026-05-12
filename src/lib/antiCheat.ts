@@ -79,7 +79,7 @@ export async function checkGMRateLimits(userId: string): Promise<{
       questsCreatedToday,
     };
   } catch (err) {
-    console.error("Error checking GM rate limits:", err);
+    console.error('Error checking GM rate limits:', err);
     return {
       canCreateGuild: true,
       canCreateQuest: true,
@@ -94,12 +94,16 @@ export async function checkGMRateLimits(userId: string): Promise<{
  */
 export async function registerGM(userId: string): Promise<void> {
   const rateLimitRef = doc(db, 'guildsRateLimits', userId);
-  await setDoc(rateLimitRef, {
-    registeredAt: serverTimestamp(),
-    guildsCreated: 0,
-    questsCreatedToday: 0,
-    questsDate: new Date().toISOString().split('T')[0],
-  }, { merge: true });
+  await setDoc(
+    rateLimitRef,
+    {
+      registeredAt: serverTimestamp(),
+      guildsCreated: 0,
+      questsCreatedToday: 0,
+      questsDate: new Date().toISOString().split('T')[0],
+    },
+    { merge: true }
+  );
 }
 
 /**
@@ -108,12 +112,16 @@ export async function registerGM(userId: string): Promise<void> {
 export async function incrementGMGuildCount(userId: string): Promise<void> {
   const rateLimitRef = doc(db, 'guildsRateLimits', userId);
   const rateLimitSnap = await getDoc(rateLimitRef);
-  
+
   if (rateLimitSnap.exists()) {
     const data = rateLimitSnap.data();
-    await setDoc(rateLimitRef, {
-      guildsCreated: (data.guildsCreated || 0) + 1,
-    }, { merge: true });
+    await setDoc(
+      rateLimitRef,
+      {
+        guildsCreated: (data.guildsCreated || 0) + 1,
+      },
+      { merge: true }
+    );
   }
 }
 
@@ -124,15 +132,19 @@ export async function incrementGMQuestCount(userId: string): Promise<void> {
   const rateLimitRef = doc(db, 'guildsRateLimits', userId);
   const rateLimitSnap = await getDoc(rateLimitRef);
   const today = new Date().toISOString().split('T')[0];
-  
+
   if (rateLimitSnap.exists()) {
     const data = rateLimitSnap.data();
     const isNewDay = data.questsDate !== today;
-    
-    await setDoc(rateLimitRef, {
-      questsCreatedToday: isNewDay ? 1 : (data.questsCreatedToday || 0) + 1,
-      questsDate: today,
-    }, { merge: true });
+
+    await setDoc(
+      rateLimitRef,
+      {
+        questsCreatedToday: isNewDay ? 1 : (data.questsCreatedToday || 0) + 1,
+        questsDate: today,
+      },
+      { merge: true }
+    );
   }
 }
 
@@ -140,15 +152,15 @@ export async function incrementGMQuestCount(userId: string): Promise<void> {
  * Calculate exploration XP with soft limit
  */
 export function calculateExplorationXP(
-  baseXP: number, 
+  baseXP: number,
   questsCompletedToday: number
 ): { xp: number; isReduced: boolean } {
   if (questsCompletedToday < EXPLORATION_SOFT_LIMIT.fullXPThreshold) {
     return { xp: baseXP, isReduced: false };
   }
-  
+
   return {
-    xp: Math.floor(baseXP * EXPLORATION_SOFT_LIMIT.reducedXPPercent / 100),
+    xp: Math.floor((baseXP * EXPLORATION_SOFT_LIMIT.reducedXPPercent) / 100),
     isReduced: true,
   };
 }

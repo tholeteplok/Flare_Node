@@ -2,15 +2,7 @@
 // Sprint 5: Eksplorasi Dunia
 
 import { useState, useEffect } from 'react';
-import { 
-  collection, 
-  query, 
-  where, 
-  orderBy, 
-  onSnapshot,
-  doc,
-  getDoc 
-} from 'firebase/firestore';
+import { collection, query, where, orderBy, onSnapshot, doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
 // Aliran (Subject streams) for World Exploration
@@ -73,17 +65,26 @@ export function useExploration() {
       orderBy('name', 'asc')
     );
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setRegions(snapshot.docs.map(doc => ({ 
-        id: doc.id, 
-        ...doc.data() 
-      } as Region)));
-      setLoading(false);
-    }, () => {
-      // If no data yet, set empty
-      setRegions([]);
-      setLoading(false);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        setRegions(
+          snapshot.docs.map(
+            (doc) =>
+              ({
+                id: doc.id,
+                ...doc.data(),
+              }) as Region
+          )
+        );
+        setLoading(false);
+      },
+      () => {
+        // If no data yet, set empty
+        setRegions([]);
+        setLoading(false);
+      }
+    );
 
     return () => unsubscribe();
   }, [currentAliran]);
@@ -101,16 +102,25 @@ export function useExploration() {
       orderBy('name', 'asc')
     );
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setDungeons(snapshot.docs.map(doc => ({ 
-        id: doc.id, 
-        ...doc.data() 
-      } as Dungeon)));
-      setLoading(false);
-    }, () => {
-      setDungeons([]);
-      setLoading(false);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        setDungeons(
+          snapshot.docs.map(
+            (doc) =>
+              ({
+                id: doc.id,
+                ...doc.data(),
+              }) as Dungeon
+          )
+        );
+        setLoading(false);
+      },
+      () => {
+        setDungeons([]);
+        setLoading(false);
+      }
+    );
 
     return () => unsubscribe();
   }, [currentAliran, currentRegion]);
@@ -124,21 +134,39 @@ export function useExploration() {
 
     setLoading(true);
     const q = query(
-      collection(db, 'worldContent', currentAliran, 'regions', currentRegion, 'dungeons', currentDungeon, 'quests'),
+      collection(
+        db,
+        'worldContent',
+        currentAliran,
+        'regions',
+        currentRegion,
+        'dungeons',
+        currentDungeon,
+        'quests'
+      ),
       where('type', '==', 'world'),
       orderBy('title', 'asc')
     );
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      setWorldQuests(snapshot.docs.map(doc => ({ 
-        id: doc.id, 
-        ...doc.data() 
-      } as WorldQuest)));
-      setLoading(false);
-    }, () => {
-      setWorldQuests([]);
-      setLoading(false);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        setWorldQuests(
+          snapshot.docs.map(
+            (doc) =>
+              ({
+                id: doc.id,
+                ...doc.data(),
+              }) as WorldQuest
+          )
+        );
+        setLoading(false);
+      },
+      () => {
+        setWorldQuests([]);
+        setLoading(false);
+      }
+    );
 
     return () => unsubscribe();
   }, [currentAliran, currentRegion, currentDungeon]);

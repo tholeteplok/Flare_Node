@@ -47,13 +47,9 @@ export function HiveGroupChat({
             )}
           >
             <div className="flex flex-col">
-              <span className="text-xs opacity-75 mb-1">
-                {msg.senderName || 'Member'}
-              </span>
+              <span className="text-xs opacity-75 mb-1">{msg.senderName || 'Member'}</span>
               <p className="text-sm leading-relaxed">{msg.text}</p>
-              <span className="text-[10px] opacity-50 mt-1 text-right">
-                {msg.timestamp}
-              </span>
+              <span className="text-[10px] opacity-50 mt-1 text-right">{msg.timestamp}</span>
             </div>
           </div>
         ))}

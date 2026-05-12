@@ -1,11 +1,11 @@
-import { Sparkles } from 'lucide-react'
-import React from 'react'
-import { cn } from '@/lib/utils'
+import { Sparkles } from 'lucide-react';
+import React from 'react';
+import { cn } from '@/lib/utils';
 
 interface GamificationToggleProps {
-  enabled: boolean
-  onToggle: (enabled: boolean) => void
-  lang: 'en' | 'id'
+  enabled: boolean;
+  onToggle: (enabled: boolean) => void;
+  lang: 'en' | 'id';
 }
 
 const GamificationToggle: React.FC<GamificationToggleProps> = ({ enabled, onToggle, lang }) => {
@@ -13,25 +13,23 @@ const GamificationToggle: React.FC<GamificationToggleProps> = ({ enabled, onTogg
     en: {
       label: 'Gamification with AI',
       previewOn: 'RPG mode enabled',
-      previewOff: 'RPG mode disabled'
+      previewOff: 'RPG mode disabled',
     },
     id: {
       label: 'Gamifikasi dengan AI',
       previewOn: 'Mode RPG aktif',
-      previewOff: 'Mode RPG nonaktif'
-    }
-  }
+      previewOff: 'Mode RPG nonaktif',
+    },
+  };
 
-  const currentLabels = labels[lang]
+  const currentLabels = labels[lang];
 
   return (
     <div className="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-900">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-violet-600" />
-          <span className="font-medium text-slate-900 dark:text-white">
-            {currentLabels.label}
-          </span>
+          <span className="font-medium text-slate-900 dark:text-white">{currentLabels.label}</span>
         </div>
         <button
           onClick={() => onToggle(!enabled)}
@@ -54,7 +52,7 @@ const GamificationToggle: React.FC<GamificationToggleProps> = ({ enabled, onTogg
         <span>{enabled ? currentLabels.previewOn : currentLabels.previewOff}</span>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export { GamificationToggle }
+export { GamificationToggle };

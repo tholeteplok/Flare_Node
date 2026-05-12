@@ -44,7 +44,14 @@ export interface UserStats {
 
 // === QUEST ===
 
-export type QuestObjectiveType = 'checkbox' | 'multiple-choice' | 'true-false' | 'quiz' | 'project' | 'short-answer' | 'essay';
+export type QuestObjectiveType =
+  | 'checkbox'
+  | 'multiple-choice'
+  | 'true-false'
+  | 'quiz'
+  | 'project'
+  | 'short-answer'
+  | 'essay';
 
 export interface QuestObjective {
   id?: string;

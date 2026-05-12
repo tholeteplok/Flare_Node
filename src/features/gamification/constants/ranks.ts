@@ -22,9 +22,14 @@ export const RANKS_V3 = [
 ] as const;
 
 export type RankId = keyof typeof RANKS;
-export type RankV3Id = typeof RANKS_V3[number]['id'];
+export type RankV3Id = (typeof RANKS_V3)[number]['id'];
 
-export function getRankByXP(xp: number): { rank: string; next: string | null; min: number; max?: number } {
+export function getRankByXP(xp: number): {
+  rank: string;
+  next: string | null;
+  min: number;
+  max?: number;
+} {
   if (xp >= 6000) return { rank: 'NETHERITE', next: null, min: 6000 };
   if (xp >= 4500) return { rank: 'DIAMOND', next: 'NETHERITE', min: 4500, max: 6000 };
   if (xp >= 3000) return { rank: 'EMERALD', next: 'DIAMOND', min: 3000, max: 4500 };

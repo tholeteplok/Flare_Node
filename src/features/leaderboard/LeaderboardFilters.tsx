@@ -1,14 +1,14 @@
-import { Filter } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Filter } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface LeaderboardFiltersProps {
-  selectedStream: string
-  selectedRank: string
-  selectedGuild: string
-  onStreamChange: (stream: string) => void
-  onRankChange: (rank: string) => void
-  onGuildChange: (guild: string) => void
-  lang: 'en' | 'id'
+  selectedStream: string;
+  selectedRank: string;
+  selectedGuild: string;
+  onStreamChange: (stream: string) => void;
+  onRankChange: (rank: string) => void;
+  onGuildChange: (guild: string) => void;
+  lang: 'en' | 'id';
 }
 
 const streamOptions = [
@@ -16,7 +16,7 @@ const streamOptions = [
   { value: 'valorant', label: { en: 'Valorant', id: 'Valorant' } },
   { value: 'fortnite', label: { en: 'Fortnite', id: 'Fortnite' } },
   { value: 'league', label: { en: 'League of Legends', id: 'League of Legends' } },
-]
+];
 
 const rankOptions = [
   { value: 'all', label: { en: 'All Ranks', id: 'Semua Rank' } },
@@ -26,14 +26,14 @@ const rankOptions = [
   { value: 'platinum', label: { en: 'Platinum', id: 'Platinum' } },
   { value: 'diamond', label: { en: 'Diamond', id: 'Berlian' } },
   { value: 'master', label: { en: 'Master', id: 'Master' } },
-]
+];
 
 const guildOptions = [
   { value: 'all', label: { en: 'All Guilds', id: 'Semua Guild' } },
   { value: 'flare', label: { en: 'Flare', id: 'Flare' } },
   { value: 'nova', label: { en: 'Nova', id: 'Nova' } },
   { value: 'storm', label: { en: 'Storm', id: 'Storm' } },
-]
+];
 
 export function LeaderboardFilters({
   selectedStream,
@@ -45,12 +45,12 @@ export function LeaderboardFilters({
   lang,
 }: LeaderboardFiltersProps) {
   const handleClearFilters = () => {
-    onStreamChange('all')
-    onRankChange('all')
-    onGuildChange('all')
-  }
+    onStreamChange('all');
+    onRankChange('all');
+    onGuildChange('all');
+  };
 
-  const filteredCount = 0
+  const filteredCount = 0;
 
   return (
     <div className="rounded-xl bg-white p-6 shadow-sm">
@@ -127,5 +127,5 @@ export function LeaderboardFilters({
         </span>
       </div>
     </div>
-  )
+  );
 }

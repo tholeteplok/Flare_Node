@@ -37,7 +37,9 @@ export const GuildMasterDashboard = ({ guild, rateLimit, lang }: GuildMasterDash
           <Shield className="w-5 h-5 text-violet-600" />
         </div>
         <div>
-          <h3 className="text-sm font-black uppercase tracking-widest text-slate-400">Guild Master</h3>
+          <h3 className="text-sm font-black uppercase tracking-widest text-slate-400">
+            Guild Master
+          </h3>
           <p className="text-xs text-slate-500">Manage your guild</p>
         </div>
       </div>
@@ -48,7 +50,9 @@ export const GuildMasterDashboard = ({ guild, rateLimit, lang }: GuildMasterDash
       </div>
 
       <div className="mb-8 p-6 bg-linear-to-br from-violet-50 to-indigo-50 rounded-3xl border border-violet-100">
-        <p className="text-[10px] font-black uppercase text-violet-500 tracking-widest mb-3">Invite Code</p>
+        <p className="text-[10px] font-black uppercase text-violet-500 tracking-widest mb-3">
+          Invite Code
+        </p>
         <div className="flex items-center gap-3">
           <span className="text-3xl font-black text-slate-900 tracking-[0.2em] font-mono">
             {guild.inviteCode}
@@ -77,18 +81,23 @@ export const GuildMasterDashboard = ({ guild, rateLimit, lang }: GuildMasterDash
             <span className="text-sm font-bold text-slate-700">Members</span>
           </div>
           <span className="text-sm font-black text-slate-900">
-            {guild.memberIds.length}<span className="text-slate-400">/30</span>
+            {guild.memberIds.length}
+            <span className="text-slate-400">/30</span>
           </span>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div className="p-4 bg-slate-50 rounded-2xl">
-          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Guilds Left</p>
+          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">
+            Guilds Left
+          </p>
           <p className="text-lg font-black text-slate-900">{rateLimit.guildsRemaining}</p>
         </div>
         <div className="p-4 bg-slate-50 rounded-2xl">
-          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Quests Today</p>
+          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">
+            Quests Today
+          </p>
           <p className="text-lg font-black text-slate-900">{rateLimit.questsRemaining}</p>
         </div>
       </div>

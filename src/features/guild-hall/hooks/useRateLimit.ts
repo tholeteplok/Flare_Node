@@ -76,9 +76,8 @@ export function useRateLimit(userId: string | null) {
     if (!userId || !rateLimitData) return false;
     if (!isNewUser(rateLimitData.registeredAt)) return true;
     const today = getTodayString();
-    const questsToday = rateLimitData.questsResetDate === today
-      ? rateLimitData.questsCreatedToday
-      : 0;
+    const questsToday =
+      rateLimitData.questsResetDate === today ? rateLimitData.questsCreatedToday : 0;
     return questsToday < MAX_QUESTS_PER_DAY_NEW;
   }, [userId, rateLimitData]);
 
@@ -90,25 +89,27 @@ export function useRateLimit(userId: string | null) {
       return { guildsRemaining: 999, questsRemaining: 999 };
     }
     const today = getTodayString();
-    const questsToday = rateLimitData.questsResetDate === today
-      ? rateLimitData.questsCreatedToday
-      : 0;
+    const questsToday =
+      rateLimitData.questsResetDate === today ? rateLimitData.questsCreatedToday : 0;
     return {
       guildsRemaining: Math.max(0, MAX_GUILDS_NEW - rateLimitData.guildsCreated),
       questsRemaining: Math.max(0, MAX_QUESTS_PER_DAY_NEW - questsToday),
     };
   }, [userId, rateLimitData]);
 
-  const updateRateLimit = useCallback(async (updates: Partial<RateLimitData>) => {
-    if (!userId) return;
-    try {
-      const docRef = doc(db, RATE_LIMIT_DOC, userId);
-      await setDoc(docRef, updates, { merge: true });
-      setRateLimitData(prev => prev ? { ...prev, ...updates } : null);
-    } catch (err) {
-      console.warn('Failed to update rate limit:', err);
-    }
-  }, [userId]);
+  const updateRateLimit = useCallback(
+    async (updates: Partial<RateLimitData>) => {
+      if (!userId) return;
+      try {
+        const docRef = doc(db, RATE_LIMIT_DOC, userId);
+        await setDoc(docRef, updates, { merge: true });
+        setRateLimitData((prev) => (prev ? { ...prev, ...updates } : null));
+      } catch (err) {
+        console.warn('Failed to update rate limit:', err);
+      }
+    },
+    [userId]
+  );
 
   const recordGuildCreation = useCallback(async () => {
     if (!rateLimitData) return;

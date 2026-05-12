@@ -93,7 +93,10 @@ export function AIForgeEditor({
     const newObjectives = [...quest.objectives];
     newObjectives[objIndex] = {
       ...newObjectives[objIndex],
-      options: [...(newObjectives[objIndex].options || []), `Option ${newObjectives[objIndex].options?.length || 3}`],
+      options: [
+        ...(newObjectives[objIndex].options || []),
+        `Option ${newObjectives[objIndex].options?.length || 3}`,
+      ],
     };
     setQuest({ ...quest, objectives: newObjectives });
   };
@@ -101,7 +104,9 @@ export function AIForgeEditor({
   const handleRemoveOption = (objIndex: number, optIndex: number) => {
     if (!quest || !quest.objectives) return;
     const newObjectives = [...quest.objectives];
-    const newOptions = newObjectives[objIndex].options.filter((_: any, i: number) => i !== optIndex);
+    const newOptions = newObjectives[objIndex].options.filter(
+      (_: any, i: number) => i !== optIndex
+    );
     newObjectives[objIndex] = {
       ...newObjectives[objIndex],
       options: newOptions,
@@ -170,8 +175,8 @@ export function AIForgeEditor({
                   previewMode === 'quest'
                     ? 'bg-violet-600 text-white shadow-lg shadow-violet-200'
                     : quest
-                    ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    : 'bg-slate-100 text-slate-300 cursor-not-allowed'
+                      ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-slate-100 text-slate-300 cursor-not-allowed'
                 )}
               >
                 Quest Preview
@@ -211,11 +216,7 @@ export function AIForgeEditor({
                   {image ? (
                     <>
                       <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                        <img
-                          src={image}
-                          alt="Reference"
-                          className="w-full h-full object-cover"
-                        />
+                        <img src={image} alt="Reference" className="w-full h-full object-cover" />
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -286,9 +287,7 @@ export function AIForgeEditor({
                     <FileText className="w-10 h-10 text-slate-300" />
                   </div>
                   <div className="space-y-2 max-w-md">
-                    <h3 className="text-lg font-bold text-slate-700">
-                      No quest generated yet
-                    </h3>
+                    <h3 className="text-lg font-bold text-slate-700">No quest generated yet</h3>
                     <p className="text-sm text-slate-500">
                       Generate a quest from your material to start editing
                     </p>
@@ -357,7 +356,9 @@ export function AIForgeEditor({
                             onChange={(e) => handleQuestChange('xp', parseInt(e.target.value) || 0)}
                             className="flex-1 text-xl font-black bg-transparent border-none focus:ring-0 text-slate-900 p-0"
                           />
-                          <span className="text-xs font-bold text-amber-600 uppercase tracking-widest">XP</span>
+                          <span className="text-xs font-bold text-amber-600 uppercase tracking-widest">
+                            XP
+                          </span>
                         </div>
                       </div>
 
@@ -394,8 +395,7 @@ export function AIForgeEditor({
                         onClick={handleAddObjective}
                         className="text-[10px] font-black text-cyan-600 bg-cyan-50 px-4 py-2 rounded-xl hover:bg-cyan-100 transition-all uppercase tracking-widest flex items-center gap-2"
                       >
-                        <Sparkles className="w-4 h-4" />
-                        + Add Objective
+                        <Sparkles className="w-4 h-4" />+ Add Objective
                       </button>
                     </div>
 
@@ -412,7 +412,9 @@ export function AIForgeEditor({
                               </div>
                               <input
                                 value={obj.title || ''}
-                                onChange={(e) => handleObjectiveChange(index, 'title', e.target.value)}
+                                onChange={(e) =>
+                                  handleObjectiveChange(index, 'title', e.target.value)
+                                }
                                 className="text-sm font-black bg-transparent border-none focus:ring-0 text-slate-800 placeholder:text-slate-300"
                                 placeholder="Objective Title"
                               />
@@ -428,7 +430,9 @@ export function AIForgeEditor({
                           <div className="space-y-3 mb-4">
                             <textarea
                               value={obj.description || ''}
-                              onChange={(e) => handleObjectiveChange(index, 'description', e.target.value)}
+                              onChange={(e) =>
+                                handleObjectiveChange(index, 'description', e.target.value)
+                              }
                               className="w-full h-20 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 leading-relaxed focus:ring-2 focus:ring-cyan-200 focus:border-cyan-400 transition-all resize-none"
                               placeholder="Objective description or context..."
                             />
@@ -441,7 +445,9 @@ export function AIForgeEditor({
                               </label>
                               <select
                                 value={obj.type || 'multiple-choice'}
-                                onChange={(e) => handleObjectiveChange(index, 'type', e.target.value)}
+                                onChange={(e) =>
+                                  handleObjectiveChange(index, 'type', e.target.value)
+                                }
                                 className="text-[10px] font-bold bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-600 focus:ring-2 focus:ring-cyan-200 focus:border-cyan-400"
                               >
                                 <option value="multiple-choice">Multiple Choice</option>
@@ -507,7 +513,9 @@ export function AIForgeEditor({
                                 {[true, false].map((val) => (
                                   <button
                                     key={val.toString()}
-                                    onClick={() => handleObjectiveChange(index, 'correctAnswer', val)}
+                                    onClick={() =>
+                                      handleObjectiveChange(index, 'correctAnswer', val)
+                                    }
                                     className={cn(
                                       'flex-1 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all border-2',
                                       obj.correctAnswer === val

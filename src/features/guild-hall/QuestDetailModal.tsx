@@ -1,6 +1,18 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { X, Sparkles, Coins, Clock, Target, ShieldCheck, Layout, Zap, ArrowRight, Check, MapIcon } from 'lucide-react';
+import {
+  X,
+  Sparkles,
+  Coins,
+  Clock,
+  Target,
+  ShieldCheck,
+  Layout,
+  Zap,
+  ArrowRight,
+  Check,
+  MapIcon,
+} from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { LOCALES } from '../../lib/locales';
@@ -10,22 +22,36 @@ function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, progress }: { quest: any, onClose: () => void, onStart: (q: any) => Promise<void>, onBackup: (q: any) => void, lang: 'en' | 'id', progress?: any }) => {
+export const QuestDetailModal = ({
+  quest,
+  onClose,
+  onStart,
+  onBackup,
+  lang,
+  progress,
+}: {
+  quest: any;
+  onClose: () => void;
+  onStart: (q: any) => Promise<void>;
+  onBackup: (q: any) => void;
+  lang: 'en' | 'id';
+  progress?: any;
+}) => {
   if (!quest) return null;
   const t = LOCALES[lang].questDetails;
   const [starting, setStarting] = useState(false);
-  
+
   const completedIndices = progress?.completedObjectives || [];
-  
+
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[250] flex items-center justify-center p-6"
     >
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" onClick={onClose} />
-      <motion.div 
+      <motion.div
         initial={{ scale: 0.95, y: 20, opacity: 0 }}
         animate={{ scale: 1, y: 0, opacity: 1 }}
         exit={{ scale: 0.95, y: 20, opacity: 0 }}
@@ -35,7 +61,7 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
           <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
             <MapIcon className="w-56 h-56 rotate-12 translate-x-12 -translate-y-12" />
           </div>
-          
+
           <div className="relative z-10 space-y-6">
             <span className="text-xs font-bold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">
               {quest.subject}
@@ -43,17 +69,21 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
             <h2 className="text-3xl font-bold leading-tight">{quest.title}</h2>
             <p className="text-violet-100 text-sm leading-relaxed">{quest.description}</p>
           </div>
-          
+
           <div className="relative z-10 space-y-4 mt-8">
             <div className="bg-white/10 p-5 rounded-3xl backdrop-blur-md border border-white/10">
-              <p className="text-[10px] font-black uppercase text-violet-200 mb-2 tracking-widest">{t.rewards}</p>
+              <p className="text-[10px] font-black uppercase text-violet-200 mb-2 tracking-widest">
+                {t.rewards}
+              </p>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-amber-300" />
                 <span className="font-black text-2xl">{quest.xp} XP</span>
               </div>
             </div>
             <div className="bg-white/10 p-5 rounded-3xl backdrop-blur-md border border-white/10">
-              <p className="text-[10px] font-black uppercase text-violet-200 mb-2 tracking-widest">{t.loot}</p>
+              <p className="text-[10px] font-black uppercase text-violet-200 mb-2 tracking-widest">
+                {t.loot}
+              </p>
               <div className="flex items-center gap-2">
                 <Coins className="w-5 h-5 text-yellow-400" />
                 <span className="font-black text-2xl">{quest.coins} G</span>
@@ -61,7 +91,7 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
             </div>
           </div>
         </div>
-        
+
         <div className="w-full md:w-2/3 flex flex-col bg-white overflow-hidden">
           {/* Top Progress Bar - Fixed at top of right column */}
           <div className="px-8 py-4 border-b border-slate-50 bg-slate-50/30">
@@ -75,9 +105,11 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
                 </span>
               </div>
               <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden shadow-inner">
-                <motion.div 
+                <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: `${(completedIndices.length / (quest.objectives?.length || 1)) * 100}%` }}
+                  animate={{
+                    width: `${(completedIndices.length / (quest.objectives?.length || 1)) * 100}%`,
+                  }}
                   className="h-full bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                 />
               </div>
@@ -88,11 +120,18 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-slate-400">
                 <Clock className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">{t.estTime}: {quest.estimatedTime}</span>
+                <span className="text-xs font-bold uppercase tracking-wider">
+                  {t.estTime}: {quest.estimatedTime}
+                </span>
               </div>
-              <div className={cn("text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-widest", 
-                quest.difficulty === 'Hard' ? 'bg-rose-50 text-rose-500' : 'bg-green-50 text-green-500'
-              )}>
+              <div
+                className={cn(
+                  'text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-widest',
+                  quest.difficulty === 'Hard'
+                    ? 'bg-rose-50 text-rose-500'
+                    : 'bg-green-50 text-green-500'
+                )}
+              >
                 {quest.difficulty} Level
               </div>
             </div>
@@ -104,20 +143,26 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {(quest.skills || []).map((skill: string, i: number) => (
-                    <span key={`${skill}-${i}`} className="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-xl text-xs font-bold border border-slate-100">
+                    <span
+                      key={`${skill}-${i}`}
+                      className="px-3 py-1.5 bg-slate-50 text-slate-600 rounded-xl text-xs font-bold border border-slate-100"
+                    >
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-              
+
               <div className="space-y-4">
                 <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4" /> {LOCALES[lang].questDetails.prerequisites}
                 </h3>
                 <div className="space-y-2">
                   {(quest.prerequisites || []).map((pre: string, i: number) => (
-                    <div key={`${pre}-${i}`} className="flex items-center gap-3 text-slate-600 text-xs font-medium">
+                    <div
+                      key={`${pre}-${i}`}
+                      className="flex items-center gap-3 text-slate-600 text-xs font-medium"
+                    >
                       <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                       {pre}
                     </div>
@@ -125,7 +170,7 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-6 pt-6 border-t border-slate-100 uppercase">
               <h3 className="text-xs font-black text-slate-400 tracking-widest flex items-center gap-2">
                 <Layout className="w-4 h-4" /> {LOCALES[lang].questDetails.objectives}
@@ -134,36 +179,44 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
                 {(quest.objectives || []).map((obj: any, i: number) => {
                   const isCompleted = completedIndices.includes(i);
                   return (
-                    <div 
-                      key={`obj-${quest.id}-${i}`} 
+                    <div
+                      key={`obj-${quest.id}-${i}`}
                       className={cn(
-                        "flex flex-col gap-1 p-4 rounded-2xl group border transition-all",
-                        isCompleted 
-                          ? "bg-emerald-50 border-emerald-100" 
-                          : "bg-slate-50/50 border-transparent hover:border-slate-100 hover:bg-slate-50"
+                        'flex flex-col gap-1 p-4 rounded-2xl group border transition-all',
+                        isCompleted
+                          ? 'bg-emerald-50 border-emerald-100'
+                          : 'bg-slate-50/50 border-transparent hover:border-slate-100 hover:bg-slate-50'
                       )}
                     >
                       <div className="flex items-center gap-4">
-                        <div className={cn(
-                          "w-6 h-6 rounded-lg border flex items-center justify-center text-[10px] font-bold transition-all",
-                          isCompleted
-                            ? "bg-emerald-500 border-emerald-500 text-white"
-                            : "bg-white border-slate-200 text-slate-400 group-hover:bg-violet-600 group-hover:border-violet-600 group-hover:text-white"
-                        )}>
-                          {isCompleted ? <Check className="w-3 h-3" /> : (i + 1)}
+                        <div
+                          className={cn(
+                            'w-6 h-6 rounded-lg border flex items-center justify-center text-[10px] font-bold transition-all',
+                            isCompleted
+                              ? 'bg-emerald-500 border-emerald-500 text-white'
+                              : 'bg-white border-slate-200 text-slate-400 group-hover:bg-violet-600 group-hover:border-violet-600 group-hover:text-white'
+                          )}
+                        >
+                          {isCompleted ? <Check className="w-3 h-3" /> : i + 1}
                         </div>
-                        <span className={cn(
-                          "text-xs font-bold",
-                          isCompleted ? "text-emerald-700 line-through opacity-60" : "text-slate-600"
-                        )}>
-                          {typeof obj === 'string' ? obj : (obj?.title || 'Objective')}
+                        <span
+                          className={cn(
+                            'text-xs font-bold',
+                            isCompleted
+                              ? 'text-emerald-700 line-through opacity-60'
+                              : 'text-slate-600'
+                          )}
+                        >
+                          {typeof obj === 'string' ? obj : obj?.title || 'Objective'}
                         </span>
                       </div>
                       {typeof obj !== 'string' && obj?.description && (
-                        <p className={cn(
-                          "text-[10px] ml-10 mt-0.5",
-                          isCompleted ? "text-emerald-600/50" : "text-slate-400"
-                        )}>
+                        <p
+                          className={cn(
+                            'text-[10px] ml-10 mt-0.5',
+                            isCompleted ? 'text-emerald-600/50' : 'text-slate-400'
+                          )}
+                        >
                           {obj.description}
                         </p>
                       )}
@@ -173,9 +226,9 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
               </div>
             </div>
           </div>
-          
+
           <div className="mt-12 flex gap-4">
-            <button 
+            <button
               disabled={starting}
               onClick={() => onBackup(quest)}
               className="flex-1 py-5 px-6 rounded-3xl border-2 border-rose-100 text-rose-500 font-bold hover:bg-rose-50 transition-all flex items-center justify-center gap-2 text-sm active:scale-95 disabled:opacity-50"
@@ -183,7 +236,7 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
               <Target className="w-5 h-5" />
               {t.backup}
             </button>
-            <button 
+            <button
               disabled={starting}
               onClick={async () => {
                 setStarting(true);
@@ -196,13 +249,15 @@ export const QuestDetailModal = ({ quest, onClose, onStart, onBackup, lang, prog
               {starting ? (
                 <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
-                <>{t.enterQuest} <ArrowRight className="w-5 h-5" /></>
+                <>
+                  {t.enterQuest} <ArrowRight className="w-5 h-5" />
+                </>
               )}
             </button>
           </div>
         </div>
-        
-        <button 
+
+        <button
           onClick={onClose}
           className="absolute top-6 right-6 w-10 h-10 bg-slate-900/10 hover:bg-slate-900/20 rounded-full flex items-center justify-center text-slate-900 transition-all z-50 group backdrop-blur-sm"
           aria-label="Close"

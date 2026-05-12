@@ -33,16 +33,18 @@ Mata Pelajaran: ${subject}
 Difficulty: ${difficulty}
 ---`;
 
-    const questionsText = questions.map((q: any, i: number) => {
-      const questionText = q.question || q.pertanyaan || '';
-      const rubric = q.rubric || q.rubrik || '';
-      const answer = studentAnswer?.[i] || '';
+    const questionsText = questions
+      .map((q: any, i: number) => {
+        const questionText = q.question || q.pertanyaan || '';
+        const rubric = q.rubric || q.rubrik || '';
+        const answer = studentAnswer?.[i] || '';
 
-      return `${i + 1}. ${q.type || q.tipe}
+        return `${i + 1}. ${q.type || q.tipe}
 Pertanyaan: ${questionText}
 Rubrik: ${rubric}
 Jawaban Siswa: ${answer}`;
-    }).join('\n\n');
+      })
+      .join('\n\n');
 
     const footer = `---
 Berikan skor 0-100 dan feedback singkat.`;

@@ -63,8 +63,6 @@ export function QuestCountdown({ deadline, className }: QuestCountdownProps) {
   }, [deadline]);
 
   return (
-    <span className={cn(className, isUrgent && "animate-pulse text-rose-600")}>
-      {timeLeft}
-    </span>
+    <span className={cn(className, isUrgent && 'animate-pulse text-rose-600')}>{timeLeft}</span>
   );
 }

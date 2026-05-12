@@ -1,25 +1,25 @@
-import { ChevronLeft } from 'lucide-react'
-import { Dungeon, WorldQuest } from './hooks/useExploration'
-import { cn } from '@/lib/utils'
+import { ChevronLeft } from 'lucide-react';
+import { Dungeon, WorldQuest } from './hooks/useExploration';
+import { cn } from '@/lib/utils';
 
 interface DungeonViewProps {
-  stream: string
-  region: string
-  onSelectDungeon: (dungeon: string) => void
-  lang: 'en' | 'id'
+  stream: string;
+  region: string;
+  onSelectDungeon: (dungeon: string) => void;
+  lang: 'en' | 'id';
 }
 
 export function DungeonView({ stream, region, onSelectDungeon, lang }: DungeonViewProps) {
-  const dungeons: Dungeon[] = []
-  const worldQuests: WorldQuest[] = []
+  const dungeons: Dungeon[] = [];
+  const worldQuests: WorldQuest[] = [];
 
   const handleSelectDungeon = (dungeonId: string) => {
-    onSelectDungeon(dungeonId)
-  }
+    onSelectDungeon(dungeonId);
+  };
 
   const goBack = () => {
-    onSelectDungeon('')
-  }
+    onSelectDungeon('');
+  };
 
   return (
     <div className="rounded-[32px] bg-white p-6 shadow-lg">
@@ -57,7 +57,9 @@ export function DungeonView({ stream, region, onSelectDungeon, lang }: DungeonVi
                   <h3 className="text-lg font-semibold text-gray-900">{dungeon.name}</h3>
                   <p className="mt-1 text-sm text-gray-600">{dungeon.description}</p>
                   <div className="mt-2 flex items-center gap-4 text-xs text-gray-500">
-                    <span>{dungeon.questCount} {lang === 'id' ? 'Quest' : 'Quests'}</span>
+                    <span>
+                      {dungeon.questCount} {lang === 'id' ? 'Quest' : 'Quests'}
+                    </span>
                     <span>{dungeon.xpTotal} XP</span>
                   </div>
                 </div>
@@ -67,5 +69,5 @@ export function DungeonView({ stream, region, onSelectDungeon, lang }: DungeonVi
         )}
       </div>
     </div>
-  )
+  );
 }

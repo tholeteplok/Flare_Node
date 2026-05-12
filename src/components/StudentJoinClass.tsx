@@ -38,7 +38,7 @@ export const StudentJoinClass: React.FC<StudentJoinClassProps> = ({ user, onJoin
         setError(result.message);
       }
     } catch (err) {
-      setError("An error occurred. Please try again.");
+      setError('An error occurred. Please try again.');
     } finally {
       setIsJoining(false);
     }
@@ -52,7 +52,9 @@ export const StudentJoinClass: React.FC<StudentJoinClassProps> = ({ user, onJoin
         </div>
         <div>
           <h4 className="font-bold text-slate-900 text-sm">Join a Guild</h4>
-          <p className="text-[10px] text-slate-400 font-medium">Enter your Guild Master's invite code.</p>
+          <p className="text-[10px] text-slate-400 font-medium">
+            Enter your Guild Master's invite code.
+          </p>
         </div>
       </div>
 
@@ -75,7 +77,7 @@ export const StudentJoinClass: React.FC<StudentJoinClassProps> = ({ user, onJoin
           ) : success ? (
             <Check className="w-4 h-4" />
           ) : (
-            "Join"
+            'Join'
           )}
         </button>
       </div>
